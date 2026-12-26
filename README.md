@@ -1,102 +1,43 @@
-# 🎮 MadOverGames – Unity Game Developer Assignment
+# MadOverGames: Unity Developer Assignment
 
-This repository contains solutions for the Unity Game Developer Assignment provided by MadOverGames.
+> Solutions to the MadOverGames Unity Game Developer assignment: an algorithm task, a scrolling menu and an image downloader.
 
----
+## 1. Zero-sum algorithms (C#)
 
-## 📌 Assignment Overview
+| Method | Checks for | Approach | Time |
+| --- | --- | --- | --- |
+| `IsSumTwoZero` | A pair that sums to 0 | HashSet | O(n) |
+| `IsSumThreeZero` | A triplet that sums to 0 | Sorting and two pointers | O(n²) |
 
-### 🔹 1. C# Algorithm – Three Pair Sum
+## 2. Touch scroll menu
 
-#### Objective
-Determine whether:
-- A pair of numbers sums to 0
-- A triplet of numbers sums to 0
+A scrolling, animated menu for phone (9:16) and tablet (3:4) screens, supplied as a Unity package.
 
-#### Methods
+## 3. Image download system
 
-bool IsSumTwoZero(int[] a)
-bool IsSumThreeZero(int[] a)
+- Singleton manager with a request queue
+- At most 3 downloads at a time, with a 10-second timeout
+- Disk cache that expires after 7 days, and an optional memory cache
 
-#### Example
+## Files
 
-Input: [-7, -5, 4, 5, 6]
-Pair Sum: True
-Triplet Sum: False
+- `C#/SumProject/` - pair and triplet console program
+- `MadOverGames Unity/Assets/Download Image/Scripts/Core/` - download manager and request
+- `MadOverGames Unity/Assets/Download Image/Scripts/UI/WebImage.cs` - component that shows a downloaded image
+- `MadOverGames Unity/Assets/Download Image/Scripts/Utils/ImageCache.cs` - memory and disk cache
+- `Download Image.unitypackage` - image downloader as an importable package
+- The touch scroll menu is the other `.unitypackage` in the main folder
 
-Input: [-7, -3, 4, 6, 10, 15]
-Pair Sum: False
-Triplet Sum: True
+## Getting started
 
-#### Approach
-- Pair Sum → HashSet (O(n))
-- Triplet Sum → Sorting + Two-pointer (O(n²))
+```bash
+git clone https://github.com/DURKESH-KUMAR/MadOverGames.git
+cd MadOverGames
+```
 
----
+- **Algorithms:** run `dotnet run` in `C#/SumProject`, or add the files to a C# console project.
+- **Unity tasks:** open the `MadOverGames Unity` folder in Unity Hub and open the **Download Image** scene, or import the `.unitypackage` files into your own project.
 
-### 🔹 2. UI – Touch Scroll Menu
+## Author
 
-#### Objective
-Design a scrollable animated UI menu compatible with:
-- Mobile (9:16)
-- Tablet (3:4)
-
-#### Features
-- Smooth scrolling
-- Button animations
-- Responsive layout
-- Grid Layout Group support
-
-#### Tools Used
-- Unity UI System
-- Scroll Rect
-- Animator
-
----
-
-### 🔹 3. Download Image System
-
-#### Objective
-Build a Singleton system to download and manage images efficiently.
-
-#### Components
-- DownloadImageManager (Singleton)
-- WebImage.cs
-
-#### Features
-- Max 3 concurrent downloads
-- Timeout override (10 seconds)
-- Disk caching (7 days expiry)
-- Optional memory caching
-- Alpha image support
-
----
-
-## 🚀 How to Run
-
-1. Clone the repository
-2. Open in Unity (2018.4.28f1 or later)
-3. Open scenes
-4. Play the project
-
----
-
-## 📦 Deliverables
-
-- Unity Package (.unitypackage)
-- Source Code
-- README.md
-
----
-
-## 👨‍💻 Author
-
-Durkesh Kumar S
-
----
-
-## 🏢 Company
-
-MadOverGames  
-340 S Lemon Ave 2882  
-Walnut, CA 91789, USA
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
